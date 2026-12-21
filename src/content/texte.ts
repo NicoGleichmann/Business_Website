@@ -13,10 +13,9 @@ import { site } from '../config/site';
 
 export const hero = {
   eyebrow: `KI-Automatisierung für kleine Betriebe in ${site.region.bundesland}`,
-  titel: 'Ihr Betrieb bleibt erreichbar – auch wenn Sie gerade keine Hand frei haben.',
-  text: `Ich richte Automatisierungen und KI-Assistenten ein, die Anfragen beantworten, an Termine erinnern und Belege sortieren. Auf Wunsch auch eine Website für Ihren Betrieb. Persönlich, verständlich und aus der Region ${site.region.stadt}.`,
+  titel: 'Ihr Betrieb bleibt erreichbar.',
+  text: 'Anfragen, Termine und Belege erledigen sich automatisch. Ich richte es für Sie ein.',
   cta: 'Kostenloses Erstgespräch',
-  ctaHinweis: 'Kostenloses 15-Minuten-Gespräch: Wir schauen gemeinsam, wo Ihr Betrieb Zeit verliert.',
   sekundaer: 'So läuft es ab',
   /** Nur auf dem Handy: Anruf-Knopf (erscheint, wenn in site.ts eine Telefonnummer steht). */
   anrufen: 'Anrufen',
@@ -35,8 +34,6 @@ export const hero = {
     fehler: 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder nutzen Sie das Kontaktformular unten.',
     termin: 'Lieber direkt einen Termin wählen',
   },
-  branchenTitel: 'Für',
-  branchen: ['Handwerk', 'Friseure', 'Makler', 'Studios', 'Coaches', 'Online-Shops'],
 };
 
 /**
@@ -48,40 +45,39 @@ export const zettel = {
   zaehler: 'erledigt',
   aufraeumen: 'Zettel aufräumen',
   durcheinander: 'Noch einmal durcheinander',
-  hinweis: 'Beispiel. Tippen Sie einen Zettel an oder räumen Sie alle auf.',
+  hinweis: 'Beispiel zum Ausprobieren',
   liste: [
-    { farbe: 'gelb', art: 'Anfrage, 21:40 Uhr', text: 'Was kostet es, ein Wohnzimmer zu streichen?', stempel: 'Eingang bestätigt' },
-    { farbe: 'weiss', art: 'E-Mail', text: 'Haben Sie am Samstag noch einen Termin frei?', stempel: 'Beantwortet' },
-    { farbe: 'rosa', art: 'Termin morgen, 14:30 Uhr', text: 'Kundin noch erinnern!', stempel: 'Erinnerung verschickt' },
+    { farbe: 'gelb', art: 'Anfrage, 21:40 Uhr', text: 'Was kostet Streichen?', stempel: 'Eingang bestätigt' },
+    { farbe: 'weiss', art: 'E-Mail', text: 'Samstag noch frei?', stempel: 'Beantwortet' },
+    { farbe: 'rosa', art: 'Termin morgen, 14:30 Uhr', text: 'Kundin erinnern!', stempel: 'Erinnerung verschickt' },
     { farbe: 'mint', art: 'Rechnung', text: 'Großhandel, 214,80 €', stempel: 'Im Steuer-Ordner' },
-    { farbe: 'himmel', art: 'Anfrage, 3 Tage alt', text: 'Rückruf wegen Badsanierung', stempel: 'Aufs Handy gemeldet' },
+    { farbe: 'himmel', art: 'Anfrage, 3 Tage alt', text: 'Rückruf Badsanierung', stempel: 'Aufs Handy gemeldet' },
   ],
 } as const;
 
 export const problem = {
   eyebrow: 'Kennen Sie das?',
   titel: 'Die Arbeit hinter der Arbeit frisst Ihre Zeit',
-  text: 'Ihr eigentliches Handwerk beherrschen Sie. Doch Telefon, Postfach und Papierkram funken ständig dazwischen – und kosten Zeit, die Ihnen niemand bezahlt.',
   punkte: [
     {
       icon: 'inbox',
       titel: 'Anfragen bleiben liegen',
-      text: 'Das Telefon klingelt, während Sie beim Kunden sind. Die E-Mail von gestern Abend ist noch offen. Bis Sie zurückrufen, hat der Interessent schon woanders angefragt.',
+      text: 'Bis Sie zurückrufen, hat der Kunde schon woanders angefragt.',
     },
     {
       icon: 'calendarX',
       titel: 'Termine platzen',
-      text: 'Kunden vergessen ihren Termin oder sagen kurzfristig ab. Der Platz bleibt leer, weil niemand Zeit hatte, vorher zu erinnern oder nachzubesetzen.',
+      text: 'Vergessen oder kurzfristig abgesagt, und der Platz bleibt leer.',
     },
     {
       icon: 'receipt',
       titel: 'Belege stapeln sich',
-      text: 'Rechnungen im Postfach, Quittungen im Auto, Lieferscheine auf dem Schreibtisch. Am Monatsende wird sortiert, abgetippt und für den Steuerberater zusammengesucht.',
+      text: 'Am Monatsende wird gesucht, sortiert und abgetippt.',
     },
     {
       icon: 'mail',
       titel: 'Das Postfach läuft über',
-      text: 'Immer wieder dieselben Fragen: Haben Sie noch Termine frei? Was kostet das? Wann haben Sie geöffnet? Jede Antwort ist schnell geschrieben – alle zusammen kosten Stunden.',
+      text: 'Immer dieselben Fragen, und jede Antwort kostet Zeit.',
     },
   ],
 };
@@ -198,7 +194,6 @@ export const preise = {
     plaetze: 5,
     freiePlaetze: 5,
     label: 'Gründerpreis',
-    heroText: 'Die ersten 5 Betriebe zahlen den Gründerpreis',
     frei: 'Noch {frei} von {plaetze} Plätzen frei',
     text: 'Die ersten 5 Betriebe bekommen die Einrichtung zum Gründerpreis. Danach gelten die regulären Preise.',
     cta: 'Platz sichern',
