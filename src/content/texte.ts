@@ -39,6 +39,7 @@ export const hero = {
  */
 export const zettel = {
   titel: 'Ihr Tag',
+  wischen: 'Wischen Sie die Zettel weg',
   zaehler: 'erledigt',
   aufraeumen: 'Aufräumen',
   durcheinander: 'Noch einmal',
@@ -47,14 +48,14 @@ export const zettel = {
     { farbe: 'gelb', art: 'Anfrage, 21:40 Uhr', text: 'Was kostet Streichen?', stempel: 'Eingang bestätigt' },
     { farbe: 'weiss', art: 'E-Mail', text: 'Samstag noch frei?', stempel: 'Beantwortet' },
     { farbe: 'rosa', art: 'Termin morgen, 14:30 Uhr', text: 'Kundin erinnern!', stempel: 'Erinnerung verschickt' },
-    { farbe: 'mint', art: 'Rechnung', text: 'Großhandel, 214,80 €', stempel: 'Im Steuer-Ordner' },
+    { farbe: 'mint', art: 'Rechnung', text: 'Großhandel, 214,80 €', stempel: 'Im Steuer-Ordner' },
     { farbe: 'himmel', art: 'Anfrage, 3 Tage alt', text: 'Rückruf Badsanierung', stempel: 'Aufs Handy gemeldet' },
     { farbe: 'gelb', art: 'Terminanfrage', text: 'Nächste Woche möglich?', stempel: 'Buchungslink verschickt' },
     { farbe: 'weiss', art: 'Absage', text: 'Kann morgen nicht', stempel: 'Platz wieder frei' },
     { farbe: 'rosa', art: 'E-Mail', text: 'Wann haben Sie offen?', stempel: 'Beantwortet' },
     { farbe: 'mint', art: 'Kontaktformular', text: 'Brauche ein Angebot', stempel: 'In Ihrer Liste' },
     { farbe: 'himmel', art: 'Nach dem Termin', text: 'Um Bewertung bitten', stempel: 'Bitte verschickt' },
-    { farbe: 'gelb', art: 'Rechnung', text: 'Material, 89,90 €', stempel: 'Richtig benannt' },
+    { farbe: 'gelb', art: 'Rechnung', text: 'Material, 89,90 €', stempel: 'Richtig benannt' },
     { farbe: 'rosa', art: 'Seit gestern offen', text: 'Anfrage Dachrinne', stempel: 'Sie sind erinnert' },
   ],
 } as const;
