@@ -16,9 +16,6 @@ export const hero = {
   titel: 'Ihr Betrieb bleibt erreichbar.',
   text: 'Anfragen, Termine und Belege erledigen sich automatisch. Ich richte es für Sie ein.',
   cta: 'Kostenloses Erstgespräch',
-  sekundaer: 'So läuft es ab',
-  /** Nur auf dem Handy: Anruf-Knopf (erscheint, wenn in site.ts eine Telefonnummer steht). */
-  anrufen: 'Anrufen',
   /**
    * Kurzformular oben auf der Seite. Erscheint nur, wenn der n8n-Webhook eingerichtet ist
    * (PUBLIC_FORM_WEBHOOK_URL), und ersetzt dann die Knöpfe. Der Workflow muss die Bestätigung
@@ -37,21 +34,28 @@ export const hero = {
 };
 
 /**
- * ZETTELHAUFEN oben auf der Startseite: Beispiele, keine echten Kunden.
+ * ZETTEL oben auf der Startseite: Beispiele, keine echten Kunden. Auf dem Handy erscheinen die ersten 8.
  * stempel = was die Automatik daraus macht. farbe: weiss, gelb, rosa, mint, himmel.
  */
 export const zettel = {
   titel: 'Ihr Tag',
   zaehler: 'erledigt',
-  aufraeumen: 'Zettel aufräumen',
-  durcheinander: 'Noch einmal durcheinander',
-  hinweis: 'Beispiel zum Ausprobieren',
+  aufraeumen: 'Aufräumen',
+  durcheinander: 'Noch einmal',
+  hinweis: 'Beispiele, was sich automatisch erledigt',
   liste: [
     { farbe: 'gelb', art: 'Anfrage, 21:40 Uhr', text: 'Was kostet Streichen?', stempel: 'Eingang bestätigt' },
     { farbe: 'weiss', art: 'E-Mail', text: 'Samstag noch frei?', stempel: 'Beantwortet' },
     { farbe: 'rosa', art: 'Termin morgen, 14:30 Uhr', text: 'Kundin erinnern!', stempel: 'Erinnerung verschickt' },
     { farbe: 'mint', art: 'Rechnung', text: 'Großhandel, 214,80 €', stempel: 'Im Steuer-Ordner' },
     { farbe: 'himmel', art: 'Anfrage, 3 Tage alt', text: 'Rückruf Badsanierung', stempel: 'Aufs Handy gemeldet' },
+    { farbe: 'gelb', art: 'Terminanfrage', text: 'Nächste Woche möglich?', stempel: 'Buchungslink verschickt' },
+    { farbe: 'weiss', art: 'Absage', text: 'Kann morgen nicht', stempel: 'Platz wieder frei' },
+    { farbe: 'rosa', art: 'E-Mail', text: 'Wann haben Sie offen?', stempel: 'Beantwortet' },
+    { farbe: 'mint', art: 'Kontaktformular', text: 'Brauche ein Angebot', stempel: 'In Ihrer Liste' },
+    { farbe: 'himmel', art: 'Nach dem Termin', text: 'Um Bewertung bitten', stempel: 'Bitte verschickt' },
+    { farbe: 'gelb', art: 'Rechnung', text: 'Material, 89,90 €', stempel: 'Richtig benannt' },
+    { farbe: 'rosa', art: 'Seit gestern offen', text: 'Anfrage Dachrinne', stempel: 'Sie sind erinnert' },
   ],
 } as const;
 

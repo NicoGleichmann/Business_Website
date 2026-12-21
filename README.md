@@ -89,7 +89,7 @@ Halbsatz „jeweils zum Gründerpreis …“ entfernen.
 
 ### Gestaltung
 
-Leitmotiv ist der Zettelhaufen, der sich sortiert (`src/components/grafik/Zettelhaufen.astro`, Texte: `zettel` in `texte.ts`).
+Leitmotiv sind die Zettel, die oben die Überschrift verdecken und sich in den Karteikasten sortieren (`src/components/abschnitte/Hero.astro`, Texte: `zettel` in `texte.ts`).
 Die Zettel-Farben (`--gelb`, `--rosa`, `--mint`, `--himmel`, `--blau`) stehen in `global.css`. Weitere Texte für interaktive
 Teile: `flussbilder` (Bilder bei den Leistungen) und `preise.auswahl` (Paket-Auswahl).
 
