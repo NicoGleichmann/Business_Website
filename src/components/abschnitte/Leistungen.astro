@@ -1,6 +1,11 @@
 ---
-import { leistungen } from '../../content/texte';
-import Icon, { type IconName } from '../Icon.astro';
+/**
+ * Zwei Werkzeuge, je drei Beispiele. Ein Klick auf ein Beispiel zeigt daneben den Weg vom Auslöser zum Ergebnis.
+ * Alle Texte stehen auch ohne JavaScript da; die Zeichnung zeigt dann das erste Beispiel.
+ * Bildtexte: `flussbilder` in src/content/texte.ts.
+ */
+import { flussbilder, leistungen } from '../../content/texte';
+import Icon from '../Icon.astro';
 import Txt from '../Txt.astro';
 
 const w = leistungen.website;
@@ -8,81 +13,441 @@ const w = leistungen.website;
 
 <section id="leistungen" aria-labelledby="leistungen-titel" class="section">
   <div class="container-page">
-    <p class="eyebrow">{leistungen.eyebrow}</p>
     <h2 id="leistungen-titel" class="h2"><Txt text={leistungen.titel} /></h2>
     <p class="lead"><Txt text={leistungen.text} /></p>
 
-    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-      {
-        leistungen.spalten.map((spalte) => (
-          <article class="card flex flex-col">
-            <div class="flex items-center gap-4">
-              <span class="bg-accent text-on-accent inline-flex size-12 shrink-0 items-center justify-center rounded-xl">
-                <Icon name={spalte.icon as IconName} />
-              </span>
-              <h3 class="text-2xl">
+    {
+      leistungen.spalten.map((spalte, s) => {
+        const start = flussbilder[spalte.beispiele[0].titel];
+        return (
+          <article class:list={['werkzeug', s === 1 && 'gespiegelt']} data-werkzeug>
+            <div>
+              <h3 class="text-3xl sm:text-4xl">
                 <Txt text={spalte.titel} />
               </h3>
+              <p class="mt-3 text-lg font-semibold">
+                <Txt text={spalte.untertitel} />
+              </p>
+              <p class="text-muted mt-2">
+                <Txt text={spalte.text} />
+              </p>
+              <ul class="beispiele">
+                {spalte.beispiele.map((beispiel, i) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="beispiel"
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                      data-schritte={JSON.stringify(flussbilder[beispiel.titel])}
+                    >
+                      <strong>
+                        <Txt text={beispiel.titel} />
+                      </strong>
+                      <span>
+                        <Txt text={beispiel.text} />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p class="mt-5 text-lg font-medium">
-              <Txt text={spalte.untertitel} />
-            </p>
-            <p class="text-muted mt-2">
-              <Txt text={spalte.text} />
-            </p>
 
-            <p class="text-muted mt-7 text-sm font-semibold tracking-wide uppercase">Beispiele</p>
-            <ul class="mt-3 space-y-4">
-              {spalte.beispiele.map((beispiel) => (
-                <li class="flex gap-3">
-                  <Icon name="check" size={22} class="text-accent mt-0.5 shrink-0" />
-                  <p>
-                    <strong class="font-semibold">
-                      <Txt text={beispiel.titel} />:
-                    </strong>{' '}
-                    <span class="text-muted">
-                      <Txt text={beispiel.text} />
+            <div class:list={['buehne papier', s === 0 ? 'p-himmel' : 'p-mint']} aria-hidden="true" data-buehne data-beobachten>
+              <ol class="fluss">
+                {start.map((text, i) => (
+                  <li class:list={['station', s === 1 && i === 1 && 'denkt']}>
+                    <span class="punkt">
+                      <Icon name={i === 0 ? 'mail' : i === 2 ? 'check' : s === 1 ? 'bot' : 'workflow'} size={24} />
                     </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
+                    <span class="was">
+                      <span data-schritt>{text}</span>
+                      {s === 1 && i === 1 && (
+                        <span class="gedanke">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </article>
-        ))
-      }
-    </div>
+        );
+      })
+    }
 
-    <div class="bg-accent-soft mt-6 rounded-2xl p-6 sm:p-7">
-      <p class="font-semibold"><Txt text={leistungen.unterschiedTitel} /></p>
-      <p class="mt-1"><Txt text={leistungen.unterschied} /></p>
-    </div>
+    <p class="unterschied"><Txt text={leistungen.unterschied} /></p>
 
-    <article class="card mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
-      <div>
-        <div class="flex items-center gap-4">
-          <span class="bg-accent text-on-accent inline-flex size-12 shrink-0 items-center justify-center rounded-xl">
-            <Icon name="globe" />
-          </span>
-          <h3 class="text-2xl"><Txt text={w.titel} /></h3>
+    <article class="website">
+      <div class="fenster papier" aria-hidden="true" data-beobachten>
+        <div class="leiste"><i></i><i></i><i></i></div>
+        <div class="seite">
+          <span class="block titelblock"></span>
+          <span class="block zeile"></span>
+          <span class="block zeile kurz"></span>
+          <span class="block knopf"></span>
+          <span class="block feld1"></span>
+          <span class="block feld2"></span>
+          <span class="block feld3"></span>
         </div>
-        <p class="text-muted mt-4"><Txt text={w.text} /></p>
-        <a href="#preise" class="mt-4 inline-flex items-center gap-1.5 font-semibold">
-          {w.link}
-          <Icon name="arrowRight" size={18} />
-        </a>
+        <div class="handy"><span class="block"></span><span class="block"></span><span class="block knopf"></span></div>
       </div>
-      <ul class="space-y-3">
-        {
-          w.punkte.map((punkt) => (
-            <li class="flex gap-3">
-              <Icon name="check" size={22} class="text-accent mt-0.5 shrink-0" />
-              <span>
-                <Txt text={punkt} />
-              </span>
-            </li>
-          ))
-        }
-      </ul>
+      <div>
+        <h3 class="text-3xl sm:text-4xl"><Txt text={w.titel} /></h3>
+        <p class="text-muted mt-4"><Txt text={w.text} /></p>
+        <ul class="mt-6 space-y-2.5">
+          {
+            w.punkte.map((punkt) => (
+              <li class="flex gap-3">
+                <Icon name="check" size={22} class="text-accent mt-0.5 shrink-0" />
+                <span>
+                  <Txt text={punkt} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="#preise" class="mt-6 inline-block py-2 font-semibold">{w.link}</a>
+      </div>
     </article>
   </div>
 </section>
+
+<style>
+  .werkzeug {
+    display: grid;
+    gap: 2rem;
+    margin-top: 4.5rem;
+  }
+  .beispiele {
+    margin-top: 1.75rem;
+  }
+  .beispiel {
+    position: relative;
+    display: grid;
+    width: 100%;
+    gap: 0.25rem;
+    padding: 1rem 1rem 1rem 1.35rem;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .beispiel::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.6rem;
+    left: 0;
+    width: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    transition:
+      background-color 0.25s,
+      inset-block 0.25s;
+  }
+  .beispiel span {
+    color: var(--muted);
+  }
+  .beispiel strong {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .beispiel:hover {
+    background: var(--band);
+  }
+  .beispiel[aria-pressed='true']::before {
+    inset-block: 0;
+    background: var(--accent);
+  }
+
+  .buehne {
+    display: grid;
+    align-items: center;
+    padding: 2.25rem 1.25rem;
+    border-radius: 6px;
+  }
+  .fluss {
+    position: relative;
+    display: grid;
+    gap: 2.75rem;
+  }
+  .station {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  /* Verbindung zur nächsten Station */
+  .station:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(1.75rem - 2px);
+    top: calc(50% + 1.75rem);
+    width: 4px;
+    height: calc(100% + 2.75rem - 3.5rem);
+    background: var(--tinte);
+    transform-origin: top;
+  }
+  .punkt {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 4px;
+    background: var(--blau);
+    color: #fff;
+  }
+  .denkt .punkt {
+    border-radius: 50%;
+  }
+  .was {
+    display: block;
+    padding: 1rem 1.1rem;
+    border-radius: 3px;
+    background: #fff;
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .gedanke {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 0.5rem;
+  }
+  .gedanke i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blau);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .buehne.sichtbar .station {
+      animation: ankommen 0.45s cubic-bezier(0.25, 1.2, 0.4, 1) both;
+    }
+    .buehne.sichtbar .station:not(:last-child)::after {
+      animation: ziehen 0.4s 0.4s ease-in-out both;
+    }
+    .buehne.sichtbar .station:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+    .buehne.sichtbar .station:nth-child(2)::after {
+      animation-delay: 1.7s;
+    }
+    .buehne.sichtbar .station:nth-child(3) {
+      animation-delay: 2s;
+    }
+    .buehne.sichtbar .gedanke i {
+      animation: denken 0.45s 0.8s ease-in-out 3 alternate;
+    }
+    .buehne.sichtbar .gedanke i:nth-child(2) {
+      animation-delay: 0.95s;
+    }
+    .buehne.sichtbar .gedanke i:nth-child(3) {
+      animation-delay: 1.1s;
+    }
+  }
+  @keyframes ankommen {
+    from {
+      opacity: 0;
+      transform: translateY(-18px) rotate(-2deg);
+    }
+  }
+  @keyframes ziehen {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes denken {
+    to {
+      transform: translateY(-6px);
+    }
+  }
+
+  .unterschied {
+    margin-top: 5rem;
+    max-width: 52rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .website {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    margin-top: 5rem;
+  }
+  .fenster {
+    position: relative;
+    margin-right: 2.5rem;
+    border: 3px solid var(--tinte);
+    border-radius: 8px;
+  }
+  .leiste {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--gelb);
+    border-bottom: 3px solid var(--tinte);
+    border-radius: 5px 5px 0 0;
+  }
+  .leiste i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--tinte);
+  }
+  .seite {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 1.6rem 1.4rem 1.8rem;
+  }
+  .block {
+    display: block;
+    border-radius: 3px;
+    background: var(--himmel);
+  }
+  .titelblock {
+    grid-column: span 3;
+    height: 2.4rem;
+    width: 78%;
+    background: var(--tinte);
+  }
+  .zeile {
+    grid-column: span 3;
+    height: 0.7rem;
+    width: 66%;
+  }
+  .kurz {
+    width: 48%;
+  }
+  .seite .knopf {
+    grid-column: span 3;
+    width: 9rem;
+    height: 2rem;
+    margin-block: 0.3rem 0.8rem;
+    background: var(--blau);
+  }
+  .feld1,
+  .feld2,
+  .feld3 {
+    height: 5rem;
+  }
+  .feld1 {
+    background: var(--mint);
+  }
+  .feld2 {
+    background: var(--rosa);
+  }
+  .feld3 {
+    background: var(--gelb);
+  }
+  .handy {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -1.4rem;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    width: 6.4rem;
+    height: 11.5rem;
+    padding: 1.1rem 0.7rem;
+    background: #fff;
+    border: 3px solid var(--tinte);
+    border-radius: 14px;
+  }
+  .handy .block {
+    height: 2.6rem;
+  }
+  .handy .block:first-child {
+    height: 1.4rem;
+    background: var(--tinte);
+  }
+  .handy .knopf {
+    height: 1.6rem;
+    background: var(--blau);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fenster.sichtbar .seite .block {
+      animation: aufbauen 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      transform-origin: left;
+    }
+    .fenster.sichtbar .zeile {
+      animation-delay: 0.15s;
+    }
+    .fenster.sichtbar .seite .knopf {
+      animation-delay: 0.35s;
+    }
+    .fenster.sichtbar .feld1 {
+      animation-delay: 0.5s;
+    }
+    .fenster.sichtbar .feld2 {
+      animation-delay: 0.62s;
+    }
+    .fenster.sichtbar .feld3 {
+      animation-delay: 0.74s;
+    }
+    .fenster.sichtbar .handy {
+      animation: hochschieben 0.55s 0.95s cubic-bezier(0.25, 1.2, 0.4, 1) both;
+    }
+  }
+  @keyframes aufbauen {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes hochschieben {
+    from {
+      opacity: 0;
+      transform: translateY(3rem);
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .werkzeug {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+      margin-top: 6rem;
+    }
+    .gespiegelt .buehne {
+      order: -1;
+    }
+    .buehne {
+      padding: 3rem 2.5rem;
+    }
+    .website {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 5rem;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-werkzeug]').forEach((werkzeug) => {
+    const buehne = werkzeug.querySelector<HTMLElement>('[data-buehne]')!;
+    const texte = Array.from(buehne.querySelectorAll<HTMLElement>('[data-schritt]'));
+    const knoepfe = Array.from(werkzeug.querySelectorAll<HTMLButtonElement>('.beispiel'));
+
+    knoepfe.forEach((knopf) =>
+      knopf.addEventListener('click', () => {
+        knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k === knopf)));
+        const schritte: string[] = JSON.parse(knopf.dataset.schritte ?? '[]');
+        texte.forEach((feld, i) => (feld.textContent = schritte[i] ?? ''));
+        // Ablauf von vorn abspielen
+        buehne.classList.remove('sichtbar');
+        void buehne.offsetWidth;
+        buehne.classList.add('sichtbar');
+        // Handy: Das Bild steht unter der Liste, deshalb dorthin scrollen, wenn es nicht zu sehen ist.
+        const lage = buehne.getBoundingClientRect();
+        if (lage.bottom > window.innerHeight + 40 || lage.top < 0) {
+          const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (window.innerWidth < 992) buehne.scrollIntoView({ block: 'center', behavior: ruhig ? 'auto' : 'smooth' });
+        }
+      }),
+    );
+  });
+</script>

@@ -4,15 +4,14 @@ import Icon from '../Icon.astro';
 import Txt from '../Txt.astro';
 ---
 
-<section id="faq" aria-labelledby="faq-titel" class="section bg-band border-border border-t">
-  <div class="container-page">
-    <p class="eyebrow">{faq.eyebrow}</p>
-    <h2 id="faq-titel" class="h2"><Txt text={faq.titel} /></h2>
+<section id="faq" aria-labelledby="faq-titel" class="section bg-band">
+  <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+    <h2 id="faq-titel" class="h2 lg:sticky lg:top-28 lg:self-start lg:text-[2.6rem]"><Txt text={faq.titel} /></h2>
 
-    <div class="border-border mt-10 max-w-3xl divide-y divide-[var(--border)] border-y">
+    <div class="border-border divide-y divide-[var(--border)] border-y">
       {
         faq.fragen.map((eintrag) => (
-          <details class="group">
+          <details class="frage group">
             <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               <span>
                 <Txt text={eintrag.frage} />
@@ -36,3 +35,19 @@ import Txt from '../Txt.astro';
     </div>
   </div>
 </section>
+
+<style>
+  .frage::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  .frage[open]::details-content {
+    height: auto;
+  }
+  summary:hover {
+    color: var(--accent);
+  }
+</style>

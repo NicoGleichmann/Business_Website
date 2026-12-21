@@ -18,17 +18,18 @@ interface Props {
 const { trennlinie = false } = Astro.props;
 ---
 
-<section id="ueber-mich" aria-labelledby="ueber-mich-titel" class:list={['section', trennlinie && 'border-border border-t']}>
+<section id="ueber-mich" aria-labelledby="ueber-mich-titel" class:list={['section', trennlinie && 'bg-bg']}>
   <div class="container-page grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-14">
+    <div class="foto">
     <Image
       src={foto}
       alt={`Porträt von ${site.inhaber.name}`}
-      width={300}
-      height={300}
-      class="border-border aspect-square w-full max-w-[300px] rounded-2xl border object-cover"
+      width={640}
+      height={640}
+      class="aspect-square w-full object-cover"
     />
+    </div>
     <div>
-      <p class="eyebrow">{ueberMich.eyebrow}</p>
       <h2 id="ueber-mich-titel" class="h2"><Txt text={ueberMich.titel} /></h2>
       <div class="mt-6 max-w-2xl space-y-4 text-lg">
         {
@@ -55,3 +56,28 @@ const { trennlinie = false } = Astro.props;
     </div>
   </div>
 </section>
+
+<style>
+  /* Foto wie ein Abzug, der auf einem gelben Zettel liegt */
+  .foto {
+    position: relative;
+    max-width: 21rem;
+    margin: 0.5rem 0 1rem 0.75rem;
+  }
+  .foto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gelb);
+    border-radius: 3px;
+    transform: rotate(-6deg);
+    transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .foto:hover::before {
+    transform: rotate(0deg) scale(1.05);
+  }
+  .foto :global(img) {
+    position: relative;
+    border-radius: 3px;
+  }
+</style>

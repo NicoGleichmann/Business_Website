@@ -22,7 +22,7 @@ const [emailName = '', emailDomain = ''] = email.split('@');
   method="post"
   action={modus === 'webhook' ? webhookUrl : undefined}
   aria-labelledby="formular-titel"
-  class="card"
+  class="formular bg-card text-fg rounded-md p-6 sm:p-9"
   data-kontaktformular
   data-modus={modus}
   data-email-name={emailName}
@@ -34,7 +34,7 @@ const [emailName = '', emailDomain = ''] = email.split('@');
   data-mailto={f.mailto}
   data-email-fehlt={f.emailFehlt}
 >
-  <h3 id="formular-titel" class="text-xl">{f.titel}</h3>
+  <h3 id="formular-titel" class="text-2xl">{f.titel}</h3>
 
   <div class="mt-6 space-y-5">
     <div>
@@ -130,7 +130,7 @@ const [emailName = '', emailDomain = ''] = email.split('@');
     aria-live="polite"
     tabindex="-1"
     hidden
-    class="data-[art=erfolg]:border-accent data-[art=erfolg]:bg-accent-soft data-[art=fehler]:border-danger data-[art=info]:border-accent mt-6 rounded-xl border-2 p-4 font-medium"
+    class="data-[art=erfolg]:border-accent data-[art=erfolg]:bg-accent-soft data-[art=fehler]:border-danger data-[art=info]:border-accent mt-6 rounded-md border-2 p-4 font-medium"
   >
   </div>
 
@@ -151,3 +151,9 @@ const [emailName = '', emailDomain = ''] = email.split('@');
 <script>
   import '../scripts/formular';
 </script>
+
+<style>
+  .formular :focus-visible {
+    outline-color: var(--accent);
+  }
+</style>

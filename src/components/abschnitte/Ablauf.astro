@@ -1,39 +1,120 @@
 ---
+/** Vier Schritte. Die Linie wächst beim Scrollen mit (wo der Browser es kann, sonst ist sie einfach da). */
 import { ablauf } from '../../content/texte';
 import Txt from '../Txt.astro';
 ---
 
-<section id="ablauf" aria-labelledby="ablauf-titel" class="section bg-band border-border border-y">
+<section id="ablauf" aria-labelledby="ablauf-titel" class="section bg-band">
   <div class="container-page">
-    <p class="eyebrow">{ablauf.eyebrow}</p>
     <h2 id="ablauf-titel" class="h2"><Txt text={ablauf.titel} /></h2>
     <p class="lead"><Txt text={ablauf.text} /></p>
 
-    <ol class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+    <ol class="weg">
       {
         ablauf.schritte.map((schritt, i) => (
-          <li class="relative">
-            <div class="flex items-center gap-4 lg:flex-col lg:items-start">
-              <span
-                class="border-accent text-accent bg-band relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold"
-                aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <h3 class="text-xl">
+          <li class="schritt">
+            <span class:list={['nummer papier', ['p-gelb', 'p-rosa', 'p-himmel', 'p-mint'][i % 4]]} aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-2xl">
                 <span class="sr-only">Schritt {i + 1}: </span>
                 <Txt text={schritt.titel} />
               </h3>
+              <p class="text-muted mt-2">
+                <Txt text={schritt.text} />
+              </p>
             </div>
-            {i < ablauf.schritte.length - 1 && (
-              <span aria-hidden="true" class="bg-border absolute top-6 left-14 hidden h-0.5 w-[calc(100%-2rem)] lg:block" />
-            )}
-            <p class="text-muted mt-3 md:pl-0">
-              <Txt text={schritt.text} />
-            </p>
           </li>
         ))
       }
     </ol>
   </div>
 </section>
+
+<style>
+  .weg {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+  .weg::before,
+  .weg::after {
+    content: '';
+    position: absolute;
+    left: calc(2rem - 2px);
+    top: 1rem;
+    bottom: 5rem;
+    width: 4px;
+    background: var(--border);
+  }
+  .weg::after {
+    background: var(--accent);
+    transform-origin: top left;
+  }
+  .schritt {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .nummer {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4.6rem;
+    border-radius: 3px;
+    font-size: 2rem;
+    font-weight: 800;
+    transform: rotate(-4deg);
+  }
+  .schritt:nth-child(even) .nummer {
+    transform: rotate(3deg);
+  }
+  @keyframes waechst-hoch {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes waechst-quer {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @media (min-width: 62rem) {
+    .weg {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .weg::before,
+    .weg::after {
+      left: 0;
+      right: 0;
+      top: calc(2.3rem - 2px);
+      bottom: auto;
+      width: auto;
+      height: 4px;
+    }
+    .schritt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .weg::after {
+        animation: waechst-hoch linear both;
+        animation-timeline: view();
+        animation-range: entry 60% exit 10%;
+      }
+      @media (min-width: 62rem) {
+        .weg::after {
+          animation-name: waechst-quer;
+          animation-range: cover 15% cover 60%;
+        }
+      }
+    }
+  }
+</style>

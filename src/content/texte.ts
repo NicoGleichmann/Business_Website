@@ -13,13 +13,9 @@ import { site } from '../config/site';
 
 export const hero = {
   eyebrow: `KI-Automatisierung für kleine Betriebe in ${site.region.bundesland}`,
-  titel: 'Ihr Betrieb bleibt erreichbar – auch wenn Sie gerade keine Hand frei haben.',
-  text: `Ich richte Automatisierungen und KI-Assistenten ein, die Anfragen beantworten, an Termine erinnern und Belege sortieren. Auf Wunsch auch eine Website für Ihren Betrieb. Persönlich, verständlich und aus der Region ${site.region.stadt}.`,
+  titel: 'Ihr Betrieb bleibt erreichbar.',
+  text: 'Anfragen, Termine und Belege erledigen sich automatisch. Ich richte es für Sie ein.',
   cta: 'Kostenloses Erstgespräch',
-  ctaHinweis: 'Kostenloses 15-Minuten-Gespräch: Wir schauen gemeinsam, wo Ihr Betrieb Zeit verliert.',
-  sekundaer: 'So läuft es ab',
-  /** Nur auf dem Handy: Anruf-Knopf (erscheint, wenn in site.ts eine Telefonnummer steht). */
-  anrufen: 'Anrufen',
   /**
    * Kurzformular oben auf der Seite. Erscheint nur, wenn der n8n-Webhook eingerichtet ist
    * (PUBLIC_FORM_WEBHOOK_URL), und ersetzt dann die Knöpfe. Der Workflow muss die Bestätigung
@@ -35,34 +31,58 @@ export const hero = {
     fehler: 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder nutzen Sie das Kontaktformular unten.',
     termin: 'Lieber direkt einen Termin wählen',
   },
-  branchenTitel: 'Für',
-  branchen: ['Handwerk', 'Friseure', 'Makler', 'Studios', 'Coaches', 'Online-Shops'],
 };
+
+/**
+ * ZETTEL oben auf der Startseite: Beispiele, keine echten Kunden. Auf dem Handy erscheinen die ersten 8.
+ * stempel = was die Automatik daraus macht. farbe: weiss, gelb, rosa, mint, himmel.
+ */
+export const zettel = {
+  titel: 'Ihr Tag',
+  wischen: 'Wischen Sie die Zettel weg',
+  zaehler: 'erledigt',
+  aufraeumen: 'Aufräumen',
+  durcheinander: 'Noch einmal',
+  hinweis: 'Beispiele, was sich automatisch erledigt',
+  liste: [
+    { farbe: 'gelb', art: 'Anfrage, 21:40 Uhr', text: 'Was kostet Streichen?', stempel: 'Eingang bestätigt' },
+    { farbe: 'weiss', art: 'E-Mail', text: 'Samstag noch frei?', stempel: 'Beantwortet' },
+    { farbe: 'rosa', art: 'Termin morgen, 14:30 Uhr', text: 'Kundin erinnern!', stempel: 'Erinnerung verschickt' },
+    { farbe: 'mint', art: 'Rechnung', text: 'Großhandel, 214,80 €', stempel: 'Im Steuer-Ordner' },
+    { farbe: 'himmel', art: 'Anfrage, 3 Tage alt', text: 'Rückruf Badsanierung', stempel: 'Aufs Handy gemeldet' },
+    { farbe: 'gelb', art: 'Terminanfrage', text: 'Nächste Woche möglich?', stempel: 'Buchungslink verschickt' },
+    { farbe: 'weiss', art: 'Absage', text: 'Kann morgen nicht', stempel: 'Platz wieder frei' },
+    { farbe: 'rosa', art: 'E-Mail', text: 'Wann haben Sie offen?', stempel: 'Beantwortet' },
+    { farbe: 'mint', art: 'Kontaktformular', text: 'Brauche ein Angebot', stempel: 'In Ihrer Liste' },
+    { farbe: 'himmel', art: 'Nach dem Termin', text: 'Um Bewertung bitten', stempel: 'Bitte verschickt' },
+    { farbe: 'gelb', art: 'Rechnung', text: 'Material, 89,90 €', stempel: 'Richtig benannt' },
+    { farbe: 'rosa', art: 'Seit gestern offen', text: 'Anfrage Dachrinne', stempel: 'Sie sind erinnert' },
+  ],
+} as const;
 
 export const problem = {
   eyebrow: 'Kennen Sie das?',
   titel: 'Die Arbeit hinter der Arbeit frisst Ihre Zeit',
-  text: 'Ihr eigentliches Handwerk beherrschen Sie. Doch Telefon, Postfach und Papierkram funken ständig dazwischen – und kosten Zeit, die Ihnen niemand bezahlt.',
   punkte: [
     {
       icon: 'inbox',
       titel: 'Anfragen bleiben liegen',
-      text: 'Das Telefon klingelt, während Sie beim Kunden sind. Die E-Mail von gestern Abend ist noch offen. Bis Sie zurückrufen, hat der Interessent schon woanders angefragt.',
+      text: 'Bis Sie zurückrufen, hat der Kunde schon woanders angefragt.',
     },
     {
       icon: 'calendarX',
       titel: 'Termine platzen',
-      text: 'Kunden vergessen ihren Termin oder sagen kurzfristig ab. Der Platz bleibt leer, weil niemand Zeit hatte, vorher zu erinnern oder nachzubesetzen.',
+      text: 'Vergessen oder kurzfristig abgesagt, und der Platz bleibt leer.',
     },
     {
       icon: 'receipt',
       titel: 'Belege stapeln sich',
-      text: 'Rechnungen im Postfach, Quittungen im Auto, Lieferscheine auf dem Schreibtisch. Am Monatsende wird sortiert, abgetippt und für den Steuerberater zusammengesucht.',
+      text: 'Am Monatsende wird gesucht, sortiert und abgetippt.',
     },
     {
       icon: 'mail',
       titel: 'Das Postfach läuft über',
-      text: 'Immer wieder dieselben Fragen: Haben Sie noch Termine frei? Was kostet das? Wann haben Sie geöffnet? Jede Antwort ist schnell geschrieben – alle zusammen kosten Stunden.',
+      text: 'Immer dieselben Fragen, und jede Antwort kostet Zeit.',
     },
   ],
 };
@@ -128,6 +148,16 @@ export const leistungen = {
   },
 };
 
+/** Bild zum gewählten Beispiel in „Leistungen“: Auslöser, was passiert, Ergebnis. Schlüssel = Titel des Beispiels. */
+export const flussbilder: Record<string, [string, string, string]> = {
+  Terminerinnerungen: ['Kunde bucht einen Termin', 'Der Zeitpunkt für die Erinnerung ist da', 'Ihr Kunde bekommt eine Erinnerung'],
+  'Belege sortieren': ['Rechnung kommt per E-Mail', 'Datei wird richtig benannt', 'Liegt im Ordner für den Steuerberater'],
+  'Anfragen sammeln': ['Kunde schickt eine Anfrage', 'Eintrag in Ihrer Liste', 'Kunde bekommt eine Eingangsbestätigung'],
+  'E-Mails vorsortieren': ['„Können Sie mein Bad sanieren?“', 'Der Agent erkennt: neue Anfrage', 'Antwortentwurf wartet auf Ihre Freigabe'],
+  'Kundenfragen beantworten': ['„Haben Sie samstags geöffnet?“', 'Der Agent schaut in Ihre Angaben', 'Kunde bekommt die passende Antwort'],
+  'Interessenten vorqualifizieren': ['„Ich interessiere mich für das Haus.“', 'Der Agent fragt die Eckdaten ab', 'Sie bekommen eine kurze Zusammenfassung'],
+};
+
 export const ablauf = {
   eyebrow: 'Ablauf',
   titel: 'So arbeiten wir zusammen',
@@ -169,7 +199,6 @@ export const preise = {
     plaetze: 5,
     freiePlaetze: 5,
     label: 'Gründerpreis',
-    heroText: 'Die ersten 5 Betriebe zahlen den Gründerpreis',
     frei: 'Noch {frei} von {plaetze} Plätzen frei',
     text: 'Die ersten 5 Betriebe bekommen die Einrichtung zum Gründerpreis. Danach gelten die regulären Preise.',
     cta: 'Platz sichern',
@@ -265,6 +294,15 @@ export const preise = {
     preisHinweis: 'Festpreis nach dem Gespräch',
     cta: 'Idee besprechen',
   },
+  /** Auswahl unter den Paketen: rechnet Einrichtung und Betreuung zusammen. */
+  auswahl: {
+    waehlen: 'Auswählen',
+    titel: 'Ihre Auswahl',
+    leer: 'Wählen Sie ein oder mehrere Pakete, dann sehen Sie hier die Kosten zusammen.',
+    spaeter: 'regulär',
+    cta: 'Mit dieser Auswahl anfragen',
+    nachricht: 'Ich interessiere mich für: ',
+  },
   betreuung: {
     titel: 'Betreuung',
     preis: '19 €',
@@ -306,6 +344,7 @@ export const rechner = {
   ergebnis: 'Verlorener Umsatz pro Monat',
   jahr: 'Im Jahr sind das',
   beispiel: 'Beispiel',
+  bild: { von: 'Von', bleiben: 'Anfragen bleiben', liegen: 'liegen.', massstab: 'Ein Zettel steht für mehrere Anfragen.' },
   vergleich: `Zum Vergleich: Die Betreuung kostet ${betreuung.preis} im Monat.`,
   hinweis: 'Beispielwerte zum Ausprobieren, keine Garantie. Eine Automatik rettet nur die Anfragen, die heute an fehlender Zeit scheitern.',
   cta: 'Zahlen im Erstgespräch durchgehen',

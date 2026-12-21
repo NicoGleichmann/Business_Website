@@ -11,15 +11,14 @@ const telefon = site.pause ? '' : site.kontakt.telefon;
 const telefonLink = istGesetzt(telefon) ? `tel:${telefon.replace(/[^\d+]/g, '')}` : '';
 ---
 
-<section id="kontakt" aria-labelledby="kontakt-titel" class="section bg-band-accent border-border border-t">
+<section id="kontakt" aria-labelledby="kontakt-titel" class="section blau">
   <div class="container-page">
-    <p class="eyebrow">{kontakt.eyebrow}</p>
     <h2 id="kontakt-titel" class="h2"><Txt text={site.pause ? pause.titel : kontakt.titel} /></h2>
     <p class="lead"><Txt text={site.pause ? pause.text : kontakt.text} /></p>
     {
       !site.pause && (
         <p class="mt-4 lg:hidden">
-          <a href="#termin" class="inline-flex min-h-11 items-center gap-2 font-medium">
+          <a href="#termin" class="inline-flex min-h-11 items-center gap-2 font-medium text-white hover:text-white">
             {kontakt.kalenderSprung}
             <Icon name="arrowDown" size={18} />
           </a>
@@ -33,15 +32,12 @@ const telefonLink = istGesetzt(telefon) ? `tel:${telefon.replace(/[^\d+]/g, '')}
       <div class="space-y-6">
         {
           !site.pause && (
-            <div id="termin" class="card">
-              <span class="bg-accent-soft text-accent inline-flex size-12 items-center justify-center rounded-xl">
-                <Icon name="calendarCheck" />
-              </span>
-              <h3 class="mt-5 text-xl"><Txt text={kontakt.kalender.titel} /></h3>
-              <p class="text-muted mt-2"><Txt text={kontakt.kalender.text} /></p>
+            <div id="termin" class="papier p-gelb rounded-md p-6 sm:p-8">
+              <h3 class="text-2xl"><Txt text={kontakt.kalender.titel} /></h3>
+              <p class="mt-2"><Txt text={kontakt.kalender.text} /></p>
               {
                 istGesetzt(calUrl) ? (
-                  <a href={calUrl} class="btn btn-primary mt-6 w-full">
+                  <a href={calUrl} class="btn mt-6 w-full bg-[var(--tinte)] text-white hover:bg-[var(--blau)] hover:text-white">
                     {kontakt.kalender.button}
                     <Icon name="external" size={18} />
                     <span class="sr-only">(externe Seite)</span>
@@ -52,20 +48,20 @@ const telefonLink = istGesetzt(telefon) ? `tel:${telefon.replace(/[^\d+]/g, '')}
                   </p>
                 )
               }
-              <p class="text-muted mt-3 text-sm"><Txt text={kontakt.kalender.hinweis} /></p>
+              <p class="mt-3 text-sm"><Txt text={kontakt.kalender.hinweis} /></p>
             </div>
           )
         }
 
-        <div class="card">
+        <div class="px-1">
           <p class="font-semibold">{kontakt.direkt}</p>
           <ul class="mt-3 space-y-2">
             {
               (istGesetzt(email) || istTodo(email)) && (
                 <li class="flex items-center gap-3">
-                  <Icon name="mail" size={20} class="text-accent shrink-0" />
+                  <Icon name="mail" size={20} class="shrink-0" />
                   {istGesetzt(email) ? (
-                    <a href={`mailto:${email}`} class="inline-block py-1.5 break-all">
+                    <a href={`mailto:${email}`} class="inline-block py-1.5 break-all text-white hover:text-white">
                       {email}
                     </a>
                   ) : (
@@ -79,9 +75,9 @@ const telefonLink = istGesetzt(telefon) ? `tel:${telefon.replace(/[^\d+]/g, '')}
             {
               (istGesetzt(telefon) || istTodo(telefon)) && (
                 <li class="flex items-center gap-3">
-                  <Icon name="phone" size={20} class="text-accent shrink-0" />
+                  <Icon name="phone" size={20} class="shrink-0" />
                   {telefonLink ? (
-                    <a href={telefonLink} class="inline-block py-1.5">
+                    <a href={telefonLink} class="inline-block py-1.5 text-white hover:text-white">
                       {telefon}
                     </a>
                   ) : (
