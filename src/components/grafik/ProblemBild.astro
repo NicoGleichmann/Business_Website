@@ -1,0 +1,173 @@
+---
+/** Vier kleine Zeichnungen zu den Alltagsproblemen. Laufen einmal, sobald sie im Bild sind, und beim Überfahren. */
+interface Props {
+  art: string;
+}
+const { art } = Astro.props;
+---
+
+<svg viewBox="0 0 200 150" class={`bild ${art}`} aria-hidden="true" focusable="false" fill="none" stroke="#161b3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  {
+    art === 'inbox' && (
+      <>
+        <g class="wellen">
+          <path d="M52 50c-9 14-9 36 0 50" />
+          <path d="M36 40c-15 21-15 49 0 70" />
+          <path d="M148 50c9 14 9 36 0 50" />
+          <path d="M164 40c15 21 15 49 0 70" />
+        </g>
+        <g class="telefon">
+          <rect x="70" y="14" width="60" height="122" rx="10" fill="#fff" />
+          <path d="M92 26h16" />
+          <circle cx="100" cy="66" r="15" fill="#ffb9cb" />
+          <path d="M82 108h36M88 120h24" />
+        </g>
+        <g class="marke">
+          <circle cx="132" cy="20" r="15" fill="#1d3a9e" />
+          <path d="M127 14h9l-5 6c4 0 6 2 6 5 0 5-7 6-10 3" stroke="#fff" stroke-width="3" />
+        </g>
+      </>
+    )
+  }
+  {
+    art === 'calendarX' && (
+      <>
+        <rect x="32" y="22" width="136" height="112" rx="6" fill="#fff" />
+        <path d="M32 50h136M64 12v20M136 12v20" />
+        <g stroke-width="3">
+          <rect x="46" y="62" width="28" height="24" fill="#bcd3ff" />
+          <rect x="126" y="62" width="28" height="24" fill="#b5e6cb" />
+          <rect x="46" y="98" width="28" height="24" fill="#ffd952" />
+          <rect x="86" y="98" width="28" height="24" fill="#bcd3ff" />
+          <rect x="126" y="98" width="28" height="24" fill="#b5e6cb" />
+          <rect x="86" y="62" width="28" height="24" stroke-dasharray="5 6" />
+        </g>
+        <rect class="platzt" x="86" y="62" width="28" height="24" fill="#ffd952" stroke-width="3" />
+      </>
+    )
+  }
+  {
+    art === 'receipt' && (
+      <>
+        <g class="beleg b1">
+          <path d="M36 44h56v84l-9-7-10 7-9-7-10 7-9-7-9 7z" fill="#ffd952" />
+          <path d="M48 62h32M48 78h20" stroke-width="3" />
+        </g>
+        <g class="beleg b2">
+          <path d="M108 40h56v88l-9-7-10 7-9-7-10 7-9-7-9 7z" fill="#bcd3ff" />
+          <path d="M120 58h32M120 74h22" stroke-width="3" />
+        </g>
+        <g class="beleg b3">
+          <path d="M70 18h60v98l-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" />
+          <path d="M84 38h32M84 54h32M84 70h18M84 90h32" stroke-width="3" />
+        </g>
+      </>
+    )
+  }
+  {
+    art === 'mail' && (
+      <>
+        <g class="brief m3">
+          <rect x="62" y="16" width="76" height="50" rx="4" fill="#ffb9cb" />
+          <path d="m64 20 36 26 36-26" />
+        </g>
+        <g class="brief m2">
+          <rect x="84" y="42" width="76" height="50" rx="4" fill="#ffd952" />
+          <path d="m86 46 36 26 36-26" />
+        </g>
+        <g class="brief m1">
+          <rect x="42" y="54" width="76" height="50" rx="4" fill="#fff" />
+          <path d="m44 58 36 26 36-26" />
+        </g>
+        <path d="M24 92v42h152V92l-22 0-10 16H56L46 92z" fill="#bcd3ff" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .bild {
+    width: 100%;
+    height: auto;
+  }
+  .bild g,
+  .bild rect {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.sichtbar) .telefon,
+    :global(.kachel:hover) .telefon {
+      animation: klingeln 0.5s linear 4;
+    }
+    :global(.sichtbar) .wellen,
+    :global(.kachel:hover) .wellen {
+      animation: blinken 0.5s steps(2, jump-none) 4;
+    }
+    :global(.sichtbar) .marke {
+      animation: ploppen 0.4s 2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    }
+    :global(.sichtbar) .beleg,
+    :global(.sichtbar) .brief {
+      animation: fallen 0.6s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+    }
+    :global(.sichtbar) .b2,
+    :global(.sichtbar) .m2 {
+      animation-delay: 0.22s;
+    }
+    :global(.sichtbar) .b3,
+    :global(.sichtbar) .m3 {
+      animation-delay: 0.44s;
+    }
+    :global(.sichtbar) .platzt {
+      animation: wegfallen 0.9s 0.7s ease-in forwards;
+    }
+  }
+  .platzt {
+    opacity: 0;
+  }
+  @keyframes klingeln {
+    20% {
+      transform: rotate(-5deg);
+    }
+    40% {
+      transform: rotate(5deg);
+    }
+    60% {
+      transform: rotate(-4deg);
+    }
+    80% {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes blinken {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.15;
+    }
+  }
+  @keyframes ploppen {
+    from {
+      transform: scale(0);
+    }
+  }
+  @keyframes fallen {
+    from {
+      transform: translateY(-70px) rotate(-14deg);
+      opacity: 0;
+    }
+  }
+  @keyframes wegfallen {
+    0%,
+    30% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(12px, 90px) rotate(38deg);
+    }
+  }
+</style>

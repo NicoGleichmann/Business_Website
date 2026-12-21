@@ -1,7 +1,7 @@
 ---
 /**
- * Preise: Gründerpreis-Hinweis, zwei Bereiche mit Paketen (Online-Präsenz, Automatisierung & KI),
- * hervorgehobener Kasten „Ihre eigene Lösung“, eine Betreuung für alle Pakete, Kleingedrucktes.
+ * Preise: drei Pakete als Auftragszettel, darunter die Auswahl (rechnet zusammen und füllt das Kontaktformular vor),
+ * dann „Ihre eigene Lösung“, eine Betreuung für alle Pakete und das Kleingedruckte.
  * Texte und Preise: src/content/texte.ts bei `preise`.
  */
 import { site } from '../../config/site';
@@ -11,171 +11,174 @@ import Txt from '../Txt.astro';
 
 const e = preise.einfuehrung;
 const b = preise.betreuung;
+const a = preise.auswahl;
 const eigen = preise.eigeneLoesung;
-const [bereichOnline, bereichAssistenten] = preise.bereiche;
-const titelBereich = (bereich: (typeof preise.bereiche)[number]) =>
-  preise.ki.anzeigen ? bereich.titel : bereich.titelOhneKi;
+const farben = ['p-gelb', 'p-himmel', 'p-mint'];
+const pakete = preise.bereiche.flatMap((bereich) =>
+  bereich.pakete.map((paket) => ({ ...paket, bereich: preise.ki.anzeigen ? bereich.titel : bereich.titelOhneKi })),
+);
+/** „99 €“ → 99; „Gründerpreis, danach 199 €“ → 199 (ohne Hinweis gilt der normale Preis). */
+const zahl = (text: string) => Number(text.replace(/\D/g, '')) || 0;
+const gruenderAktiv = !site.pause && e.freiePlaetze > 0;
 ---
 
-<section id="preise" aria-labelledby="preise-titel" class="section">
-  <div class="container-page">
-    <p class="eyebrow">{preise.eyebrow}</p>
+<section id="preise" aria-labelledby="preise-titel" class="section bg-band">
+  <div class="container-page" data-preise data-nachricht={a.nachricht}>
     <h2 id="preise-titel" class="h2"><Txt text={preise.titel} /></h2>
     <p class="lead"><Txt text={preise.text} /></p>
 
     {
-      !site.pause && e.freiePlaetze > 0 && (
-        <div class="border-accent bg-accent-soft mt-10 flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div>
-            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
-              <span class="bg-accent text-on-accent rounded-full px-2.5 py-0.5 text-xs tracking-wide uppercase">
-                {e.label}
-              </span>
-              {e.frei.replace('{frei}', String(e.freiePlaetze)).replace('{plaetze}', String(e.plaetze))}
-            </p>
-            <p class="mt-1.5">
-              <Txt text={e.text} />
-            </p>
-          </div>
-          <a href="#kontakt" class="btn btn-primary shrink-0">
-            {e.cta}
-            <Icon name="arrowRight" size={18} />
-          </a>
-        </div>
+      gruenderAktiv && (
+        <p class="mt-6 max-w-2xl text-lg">
+          <strong class="font-bold">
+            {e.label}: {e.frei.replace('{frei}', String(e.freiePlaetze)).replace('{plaetze}', String(e.plaetze))}.
+          </strong>{' '}
+          <Txt text={e.text} />
+        </p>
       )
     }
 
-    {/* Online-Präsenz (1 Paket) und Assistenten (2 Pakete) – ab Desktop drei Karten in einer Reihe.
-        Jeder Bereich belegt drei Zeilen (Titel, Text, Karten), damit die Karten oben auf einer Linie beginnen. */}
-    <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-y-0">
+    <ul class="pakete">
       {
-        [bereichOnline, bereichAssistenten].map((bereich, i) => (
-          <div class:list={['flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid', i === 1 && 'lg:col-span-2']}>
-            <h3 class="text-accent text-sm font-semibold tracking-wide uppercase">{titelBereich(bereich)}</h3>
-            <p class="text-muted mt-1 text-[0.95rem]">
-              <Txt text={bereich.text} />
-            </p>
-            <ul class:list={['mt-3 grid flex-1 grid-cols-1 gap-5', i === 1 && 'sm:grid-cols-2']}>
-              {bereich.pakete.map((paket) => (
-                <li class="card flex flex-col">
-                  <p class="text-muted text-sm">{paket.art}</p>
-                  <h4 class="mt-1 text-xl font-semibold">
-                    <Txt text={paket.titel} />
-                  </h4>
-                  <ul class="mt-4 flex-1 space-y-2.5 text-[0.95rem]">
-                    {paket.enthalten.map((punkt) => (
-                      <li class="flex gap-2.5">
-                        <Icon name="check" size={20} class="text-accent mt-0.5 shrink-0" />
-                        <span>
-                          <Txt text={punkt} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  {preise.ki.anzeigen && paket.ki && (
-                    <p class="bg-accent-soft mt-4 flex gap-2.5 rounded-xl p-3 text-[0.95rem]">
-                      <Icon name="bot" size={20} class="text-accent mt-0.5 shrink-0" />
-                      <span>
-                        <strong class="font-semibold">{preise.ki.label}:</strong> <Txt text={paket.ki} />
-                      </span>
-                    </p>
-                  )}
-                  <dl class="border-border mt-5 border-t pt-4 tabular-nums">
-                    <dt class="text-muted text-sm">{preise.einmaligLabel}</dt>
-                    <dd class="mt-0.5 text-2xl font-semibold">
-                      <Txt text={paket.einmalig} />
-                    </dd>
-                    {paket.einmaligHinweis && (
-                      <dd class="text-muted text-sm">
-                        <Txt text={paket.einmaligHinweis} />
-                      </dd>
-                    )}
-                    <dd class="text-muted mt-2 text-sm">
-                      dazu Betreuung: {b.preis} {b.einheit}
-                    </dd>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-          </div>
+        pakete.map((paket, i) => (
+          <li class="auftrag papier">
+            <div class:list={['abriss', farben[i % farben.length]]}>
+              <h3 class="text-2xl">
+                <Txt text={paket.titel} />
+              </h3>
+              <p class="mt-1">{paket.art}</p>
+              <p class="preis tabular-nums">
+                <Txt text={paket.einmalig} />
+              </p>
+              <p class="text-[0.95rem]">
+                {preise.einmaligLabel}
+                {paket.einmaligHinweis && (
+                  <>
+                    , <Txt text={paket.einmaligHinweis} />
+                  </>
+                )}
+              </p>
+            </div>
+            <div class="inhalt">
+              <ul class="space-y-2.5 text-[0.97rem]">
+                {paket.enthalten.map((punkt) => (
+                  <li class="flex gap-2.5">
+                    <Icon name="check" size={20} class="haken" />
+                    <span>
+                      <Txt text={punkt} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {preise.ki.anzeigen && paket.ki && (
+                <p class="mt-5 text-[0.97rem]">
+                  <strong class="font-bold">{preise.ki.label}:</strong> <Txt text={paket.ki} />
+                </p>
+              )}
+              <p class="mt-auto pt-5 text-[0.95rem]">
+                dazu Betreuung: {b.preis} {b.einheit}
+              </p>
+              <label class="waehlen" data-nur-mit-js>
+                <input
+                  type="checkbox"
+                  data-paket={paket.titel}
+                  data-preis={zahl(paket.einmalig)}
+                  data-regulaer={zahl(paket.einmaligHinweis) || zahl(paket.einmalig)}
+                />
+                <span>
+                  {a.waehlen}
+                  <span class="sr-only">: {paket.titel}</span>
+                </span>
+              </label>
+            </div>
+          </li>
         ))
       }
+    </ul>
+
+    <div class="summe" data-nur-mit-js>
+      <div aria-live="polite">
+        <p data-leer>{a.leer}</p>
+        <div data-ergebnis hidden>
+          <p class="font-semibold">
+            {a.titel}: <span data-namen></span>
+          </p>
+          <p class="mt-1 text-2xl font-bold tabular-nums">
+            <span data-einmalig></span> {preise.einmaligLabel} <span class="font-normal">und</span>
+            {b.preis} {b.einheit}
+          </p>
+          <p class="mt-1 text-[0.95rem]" data-spaeter-zeile>
+            {preise.einmaligLabel} {a.spaeter}: <span data-spaeter class="tabular-nums"></span>
+          </p>
+        </div>
+      </div>
+      <a href="#kontakt" class="btn btn-gelb shrink-0" data-anfragen hidden>{a.cta}</a>
     </div>
 
-    {/* Ihre eigene Lösung: bewusst hervorgehoben, Kunden sollen eigene Ideen mitbringen */}
-    <div
-      class="border-accent bg-accent-soft mt-8 grid grid-cols-1 gap-6 rounded-2xl border-2 p-6 sm:p-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10"
-    >
+    <div class="eigen">
       <div>
-        <p class="text-accent text-sm font-semibold tracking-wide uppercase">{eigen.eyebrow}</p>
-        <h3 class="mt-2 text-2xl"><Txt text={eigen.titel} /></h3>
-        <p class="mt-3"><Txt text={eigen.text} /></p>
-        <ol class="mt-5 space-y-3">
+        <h3 class="text-3xl sm:text-4xl"><Txt text={eigen.titel} /></h3>
+        <p class="mt-4"><Txt text={eigen.text} /></p>
+        <ol class="mt-6 space-y-3">
           {
             eigen.schritte.map((schritt, i) => (
               <li class="flex gap-3">
-                <span
-                  class="bg-accent text-on-accent flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-                  aria-hidden="true"
-                >
-                  {i + 1}
+                <span class="w-6 shrink-0 text-lg font-bold" aria-hidden="true">
+                  {i + 1}.
                 </span>
-                <span class="pt-0.5">
-                  <strong class="font-semibold">{schritt.titel}</strong> <Txt text={schritt.text} />
+                <span>
+                  <strong class="font-bold">{schritt.titel}</strong> <Txt text={schritt.text} />
                 </span>
               </li>
             ))
           }
         </ol>
-        <a href="#kontakt" class="btn btn-primary mt-6">
-          {eigen.cta}
-          <Icon name="arrowRight" size={18} />
-        </a>
       </div>
-      <div class="bg-card border-border rounded-xl border p-5">
-        <p class="font-semibold">{eigen.beispieleTitel}</p>
-        <ul class="mt-3 space-y-2.5 text-[0.95rem]">
+      <div>
+        <p class="font-bold">{eigen.beispieleTitel}</p>
+        <ul class="mt-2 divide-y divide-[var(--border)]">
           {
             eigen.beispiele.map((beispiel) => (
+              <li class="py-3">
+                <Txt text={beispiel} />
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-6 flex flex-wrap items-end justify-between gap-5">
+          <p>
+            <span class="block text-4xl font-extrabold tracking-tight tabular-nums"><Txt text={eigen.preis} /></span>
+            <span class="text-muted"><Txt text={eigen.preisHinweis} /></span>
+          </p>
+          <a href="#kontakt" class="btn btn-primary">{eigen.cta}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="betreuung">
+      <div>
+        <h3 class="text-2xl"><Txt text={b.titel} /></h3>
+        <p class="mt-2 text-5xl font-extrabold tracking-tight tabular-nums">{b.preis}</p>
+        <p class="text-muted mt-1">{b.einheit}</p>
+      </div>
+      <div>
+        <p class="text-lg font-semibold"><Txt text={b.kernsatz} /></p>
+        <ul class="mt-5 grid grid-cols-1 content-start gap-x-8 gap-y-2.5 sm:grid-cols-2">
+          {
+            b.punkte.map((punkt) => (
               <li class="flex gap-2.5">
                 <Icon name="check" size={20} class="text-accent mt-0.5 shrink-0" />
                 <span>
-                  <Txt text={beispiel} />
+                  <Txt text={punkt} />
                 </span>
               </li>
             ))
           }
         </ul>
-        <p class="border-border mt-5 border-t pt-4 tabular-nums">
-          <span class="text-2xl font-semibold"><Txt text={eigen.preis} /></span>
-          <span class="text-muted block text-sm"><Txt text={eigen.preisHinweis} /></span>
-        </p>
       </div>
     </div>
 
-    {/* Eine Betreuung für alle Pakete */}
-    <div class="card mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10">
-      <div>
-        <h3 class="text-xl"><Txt text={b.titel} /></h3>
-        <p class="text-accent mt-2 text-4xl font-semibold tabular-nums">{b.preis}</p>
-        <p class="text-muted">{b.einheit}</p>
-        <p class="mt-3"><Txt text={b.kernsatz} /></p>
-      </div>
-      <ul class="grid grid-cols-1 content-start gap-2.5 sm:grid-cols-2">
-        {
-          b.punkte.map((punkt) => (
-            <li class="flex gap-2.5">
-              <Icon name="check" size={20} class="text-accent mt-0.5 shrink-0" />
-              <span>
-                <Txt text={punkt} />
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <ul class="text-muted mt-5 max-w-4xl list-disc space-y-1 pl-5 text-sm">
+    <ul class="text-muted mt-12 max-w-4xl list-disc space-y-1 pl-5 text-sm">
       {
         preise.fussnoten.map((notiz) => (
           <li>
@@ -186,3 +189,151 @@ const titelBereich = (bereich: (typeof preise.bereiche)[number]) =>
     </ul>
   </div>
 </section>
+
+<style>
+  .pakete {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 3rem;
+  }
+  /* Auftragszettel: farbiger Kopf, Perforation, weißer Durchschlag */
+  .auftrag {
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .auftrag:has(input:checked) {
+    transform: translateY(-8px) rotate(-0.8deg);
+    outline: 4px solid var(--accent);
+  }
+  .abriss {
+    padding: 1.6rem 1.5rem 1.5rem;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 3px dashed var(--band);
+  }
+  .preis {
+    margin-top: 1.5rem;
+    font-size: 3.6rem;
+    font-weight: 800;
+    font-stretch: 108%;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .inhalt {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+  .inhalt :global(.haken) {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--blau);
+  }
+  .waehlen {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    margin-top: 1rem;
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--tinte);
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .waehlen input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--blau);
+    cursor: pointer;
+  }
+  .waehlen:has(input:checked) {
+    background: var(--blau);
+    border-color: var(--blau);
+    color: #fff;
+  }
+  .waehlen:has(input:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .summe {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+    border-radius: 4px;
+    background: var(--blau);
+    color: #fff;
+  }
+
+  .eigen {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 6rem;
+  }
+  .betreuung {
+    display: grid;
+    gap: 2rem;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 4px solid var(--fg);
+  }
+
+  @media (min-width: 48rem) {
+    .summe {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.6rem 2rem;
+    }
+  }
+  @media (min-width: 62rem) {
+    .pakete {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .eigen {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5rem;
+    }
+    .betreuung {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: 4rem;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-preise]').forEach((bereich) => {
+    const finde = <T extends HTMLElement = HTMLElement>(auswahl: string) => bereich.querySelector<T>(auswahl)!;
+    const kaestchen = Array.from(bereich.querySelectorAll<HTMLInputElement>('[data-paket]'));
+    const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const gewaehlt = () => kaestchen.filter((k) => k.checked);
+    let vorbelegt = '';
+
+    const aktualisiere = () => {
+      const liste = gewaehlt();
+      const summe = (feld: 'preis' | 'regulaer') => liste.reduce((s, k) => s + Number(k.dataset[feld]), 0);
+      finde('[data-leer]').hidden = liste.length > 0;
+      finde('[data-ergebnis]').hidden = liste.length === 0;
+      finde('[data-anfragen]').hidden = liste.length === 0;
+      finde('[data-namen]').textContent = liste.map((k) => k.dataset.paket).join(' + ');
+      finde('[data-einmalig]').textContent = euro.format(summe('preis'));
+      finde('[data-spaeter]').textContent = euro.format(summe('regulaer'));
+      finde('[data-spaeter-zeile]').hidden = summe('preis') === summe('regulaer');
+    };
+    kaestchen.forEach((k) => k.addEventListener('change', aktualisiere));
+    aktualisiere();
+
+    // Auswahl ins Kontaktformular übernehmen, ohne eigenen Text zu überschreiben.
+    finde('[data-anfragen]').addEventListener('click', () => {
+      const feld = document.querySelector<HTMLTextAreaElement>('#kf-zeit');
+      if (!feld || (feld.value.trim() !== '' && feld.value !== vorbelegt)) return;
+      vorbelegt = (bereich.dataset.nachricht ?? '') + gewaehlt().map((k) => k.dataset.paket).join(', ');
+      feld.value = vorbelegt;
+    });
+  });
+</script>

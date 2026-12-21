@@ -1,31 +1,84 @@
 ---
 import { problem } from '../../content/texte';
-import Icon, { type IconName } from '../Icon.astro';
+import ProblemBild from '../grafik/ProblemBild.astro';
 import Txt from '../Txt.astro';
+
+const farben = ['p-gelb', 'p-rosa', 'p-mint', 'p-himmel'];
 ---
 
-<section id="problem" aria-labelledby="problem-titel" class="section bg-band border-border border-y">
+<section id="problem" aria-labelledby="problem-titel" class="pt-20 sm:pt-32">
   <div class="container-page">
-    <p class="eyebrow">{problem.eyebrow}</p>
     <h2 id="problem-titel" class="h2"><Txt text={problem.titel} /></h2>
     <p class="lead"><Txt text={problem.text} /></p>
+  </div>
 
-    <ul class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
-      {
-        problem.punkte.map((punkt) => (
-          <li class="bg-card-muted border-border rounded-2xl border p-6 sm:p-7">
-            <span class="bg-accent-soft text-accent inline-flex size-12 items-center justify-center rounded-xl">
-              <Icon name={punkt.icon as IconName} />
-            </span>
-            <h3 class="mt-5 text-xl">
+  <ul class="mosaik">
+    {
+      problem.punkte.map((punkt, i) => (
+        <li class:list={['kachel papier', farben[i % farben.length]]} data-beobachten>
+          <div class="zeichnung">
+            <ProblemBild art={punkt.icon} />
+          </div>
+          <div>
+            <h3>
               <Txt text={punkt.titel} />
             </h3>
-            <p class="text-muted mt-2">
+            <p class="mt-3">
               <Txt text={punkt.text} />
             </p>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
 </section>
+
+<style>
+  .mosaik {
+    display: grid;
+    margin-top: 3.5rem;
+  }
+  .kachel {
+    display: grid;
+    align-content: space-between;
+    gap: 2rem;
+    padding: 2.25rem 1.25rem;
+    overflow: hidden;
+  }
+  .kachel h3 {
+    font-size: 1.7rem;
+  }
+  .kachel p {
+    max-width: 34rem;
+  }
+  .zeichnung {
+    width: 11rem;
+  }
+  @media (min-width: 48rem) {
+    .mosaik {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .kachel {
+      min-height: 27rem;
+      padding: 2.75rem max(2rem, calc((100vw - 72rem) / 2 + 2rem)) 2.75rem 2.75rem;
+    }
+    .kachel:nth-child(odd) {
+      padding-inline: max(2rem, calc((100vw - 72rem) / 2 + 2rem)) 2.75rem;
+    }
+    /* Reihe 1: breit, schmal. Reihe 2: schmal, breit. */
+    .kachel:nth-child(1),
+    .kachel:nth-child(4) {
+      grid-column: span 7;
+    }
+    .kachel:nth-child(2),
+    .kachel:nth-child(3) {
+      grid-column: span 5;
+    }
+    .kachel h3 {
+      font-size: 2.1rem;
+    }
+    .zeichnung {
+      width: 15rem;
+    }
+  }
+</style>

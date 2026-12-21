@@ -17,12 +17,12 @@ const navigation = [
 ];
 ---
 
-<header class="border-border bg-bg/90 sticky top-0 z-40 border-b backdrop-blur-md">
+<header class="bg-bg border-border sticky top-0 z-40 border-b">
   <div class="container-page flex h-16 items-center justify-between gap-3">
     <a href="/" class="text-fg hover:text-fg flex items-center gap-2.5 no-underline">
       <Logo size={30} />
       <span class="flex flex-col leading-tight">
-        <span class="text-[0.95rem] font-semibold tracking-tight sm:text-lg">
+        <span class="text-[0.95rem] font-bold tracking-tight sm:text-lg">
           <span class="block sm:inline">{vorname}</span>{' '}<span class="block sm:inline">{nachname}</span>
         </span>
         <span class="text-muted hidden text-xs sm:block lg:hidden xl:block">{site.taetigkeit}</span>
@@ -34,7 +34,7 @@ const navigation = [
         {
           navigation.map((punkt) => (
             <li>
-              <a href={punkt.href} class="text-muted hover:text-fg no-underline">
+              <a href={punkt.href} class="text-fg hover:text-accent font-medium no-underline decoration-2 underline-offset-8 hover:underline">
                 {punkt.text}
               </a>
             </li>

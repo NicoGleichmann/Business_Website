@@ -39,6 +39,25 @@ export const hero = {
   branchen: ['Handwerk', 'Friseure', 'Makler', 'Studios', 'Coaches', 'Online-Shops'],
 };
 
+/**
+ * ZETTELHAUFEN oben auf der Startseite: Beispiele, keine echten Kunden.
+ * stempel = was die Automatik daraus macht. farbe: weiss, gelb, rosa, mint, himmel.
+ */
+export const zettel = {
+  titel: 'Ihr Tag, sortiert',
+  zaehler: 'erledigt',
+  aufraeumen: 'Zettel aufräumen',
+  durcheinander: 'Noch einmal durcheinander',
+  hinweis: 'Beispiel. Tippen Sie einen Zettel an oder räumen Sie alle auf.',
+  liste: [
+    { farbe: 'gelb', art: 'Anfrage, 21:40 Uhr', text: 'Was kostet es, ein Wohnzimmer zu streichen?', stempel: 'Eingang bestätigt' },
+    { farbe: 'weiss', art: 'E-Mail', text: 'Haben Sie am Samstag noch einen Termin frei?', stempel: 'Beantwortet' },
+    { farbe: 'rosa', art: 'Termin morgen, 14:30 Uhr', text: 'Kundin noch erinnern!', stempel: 'Erinnerung verschickt' },
+    { farbe: 'mint', art: 'Rechnung', text: 'Großhandel, 214,80 €', stempel: 'Im Steuer-Ordner' },
+    { farbe: 'himmel', art: 'Anfrage, 3 Tage alt', text: 'Rückruf wegen Badsanierung', stempel: 'Aufs Handy gemeldet' },
+  ],
+} as const;
+
 export const problem = {
   eyebrow: 'Kennen Sie das?',
   titel: 'Die Arbeit hinter der Arbeit frisst Ihre Zeit',
@@ -126,6 +145,16 @@ export const leistungen = {
     ],
     link: 'Zu den Preisen',
   },
+};
+
+/** Bild zum gewählten Beispiel in „Leistungen“: Auslöser, was passiert, Ergebnis. Schlüssel = Titel des Beispiels. */
+export const flussbilder: Record<string, [string, string, string]> = {
+  Terminerinnerungen: ['Termin steht im Kalender', 'Der Zeitpunkt für die Erinnerung ist da', 'Ihr Kunde bekommt eine Erinnerung'],
+  'Belege sortieren': ['Rechnung kommt per E-Mail', 'Datei wird richtig benannt', 'Liegt im Ordner für den Steuerberater'],
+  'Anfragen sammeln': ['Kunde schickt eine Anfrage', 'Eintrag in Ihrer Liste', 'Kunde bekommt eine Eingangsbestätigung'],
+  'E-Mails vorsortieren': ['„Können Sie mein Bad sanieren?“', 'Der Agent erkennt: neue Anfrage', 'Antwortentwurf wartet auf Ihre Freigabe'],
+  'Kundenfragen beantworten': ['„Haben Sie samstags geöffnet?“', 'Der Agent schaut in Ihre Angaben', 'Kunde bekommt die passende Antwort'],
+  'Interessenten vorqualifizieren': ['„Ich interessiere mich für das Haus.“', 'Der Agent fragt die Eckdaten ab', 'Sie bekommen eine kurze Zusammenfassung'],
 };
 
 export const ablauf = {
@@ -265,6 +294,15 @@ export const preise = {
     preisHinweis: 'Festpreis nach dem Gespräch',
     cta: 'Idee besprechen',
   },
+  /** Auswahl unter den Paketen: rechnet Einrichtung und Betreuung zusammen. */
+  auswahl: {
+    waehlen: 'Auswählen',
+    titel: 'Ihre Auswahl',
+    leer: 'Wählen Sie ein oder mehrere Pakete, dann sehen Sie hier die Kosten zusammen.',
+    spaeter: 'regulär',
+    cta: 'Mit dieser Auswahl anfragen',
+    nachricht: 'Ich interessiere mich für: ',
+  },
   betreuung: {
     titel: 'Betreuung',
     preis: '19 €',
@@ -306,6 +344,7 @@ export const rechner = {
   ergebnis: 'Verlorener Umsatz pro Monat',
   jahr: 'Im Jahr sind das',
   beispiel: 'Beispiel',
+  bild: { von: 'Von', bleiben: 'Anfragen bleiben', liegen: 'liegen.', massstab: 'Ein Zettel steht für mehrere Anfragen.' },
   vergleich: `Zum Vergleich: Die Betreuung kostet ${betreuung.preis} im Monat.`,
   hinweis: 'Beispielwerte zum Ausprobieren, keine Garantie. Eine Automatik rettet nur die Anfragen, die heute an fehlender Zeit scheitern.',
   cta: 'Zahlen im Erstgespräch durchgehen',

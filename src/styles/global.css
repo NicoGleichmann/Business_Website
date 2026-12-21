@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Schrift Archivo (SIL Open Font License), wird beim Build mit ausgeliefert, kein Google-Server */
+@import '@fontsource-variable/archivo/wdth.css';
 
 /*
  * DESIGN-TOKENS
@@ -7,17 +9,6 @@
  * --accent (+ --accent-hover, --accent-soft). Wer sie ändert, sollte den
  * Kontrast prüfen (mind. 4,5 : 1 zu Hintergrund und Button-Text).
  */
-
-/* Selbst gehostete Schrift (Inter, SIL Open Font License, siehe /fonts/Inter-LICENSE.txt) */
-@font-face {
-  font-family: 'Inter Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/inter-latin-wght.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 /*
  * Farben nach ROLLE (nicht nach Helligkeit), damit beide Modi einheitlich bleiben:
@@ -33,21 +24,30 @@
 /* Hellmodus (Standard) */
 :root {
   color-scheme: light;
-  --bg: #fafaf7;
-  --band: #ffffff;
-  --band-accent: #eef5f4;
+  --bg: #ffffff;
+  --band: #eef2fb;
+  --band-accent: #eef2fb;
   --card: #ffffff;
-  --card-muted: #fafaf7;
+  --card-muted: #ffffff;
   --field: #ffffff;
-  --hover: #eef5f4;
-  --fg: #14211f;
-  --muted: #4b5b58;
-  --border: #dde3e1;
-  --field-border: #7a8986;
-  --accent: #0f6e6a;
-  --accent-hover: #0b5754;
-  --accent-soft: #e2f0ee;
+  --hover: #e3e9f8;
+  --fg: #161b3d;
+  --muted: #4d5475;
+  --border: #d3daee;
+  --field-border: #727a9c;
+  --accent: #1f43c4;
+  --accent-hover: #17339a;
+  --accent-soft: #e3e9fb;
   --on-accent: #ffffff;
+  /* Zettel-Farben (Durchschreibeblock): in beiden Modi gleich, Schrift darauf immer --tinte */
+  --blau: #1d3a9e;
+  --blau-tief: #162d7d;
+  --tinte: #161b3d;
+  --weiss: #ffffff;
+  --gelb: #ffd952;
+  --rosa: #ffb9cb;
+  --mint: #b5e6cb;
+  --himmel: #bcd3ff;
   --todo-bg: #fff4c2;
   --todo-fg: #4a3800;
   --todo-border: #b88a00;
@@ -61,21 +61,21 @@
  */
 :root[data-farbschema='dunkel'] {
   color-scheme: dark;
-  --bg: #0c1514;
-  --band: #0c1514;
-  --band-accent: #0c1514;
-  --card: #13201e;
-  --card-muted: #13201e;
-  --field: #0c1514;
-  --hover: #1b2b28;
-  --fg: #e7efed;
-  --muted: #a2b3af;
-  --border: #26362f;
-  --field-border: #6b7f7a;
-  --accent: #5cc8bd;
-  --accent-hover: #7dd8cf;
-  --accent-soft: #14302c;
-  --on-accent: #062220;
+  --bg: #0d1226;
+  --band: #121935;
+  --band-accent: #121935;
+  --card: #182146;
+  --card-muted: #182146;
+  --field: #0d1226;
+  --hover: #223060;
+  --fg: #edf0fb;
+  --muted: #aeb7d6;
+  --border: #2b3663;
+  --field-border: #7380ad;
+  --accent: #9db2ff;
+  --accent-hover: #c0ccff;
+  --accent-soft: #1d2857;
+  --on-accent: #0d1226;
   --todo-bg: #3d3000;
   --todo-fg: #ffe9a3;
   --todo-border: #c9a227;
@@ -86,21 +86,21 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-farbschema='hell']) {
     color-scheme: dark;
-    --bg: #0c1514;
-    --band: #0c1514;
-    --band-accent: #0c1514;
-    --card: #13201e;
-    --card-muted: #13201e;
-    --field: #0c1514;
-    --hover: #1b2b28;
-    --fg: #e7efed;
-    --muted: #a2b3af;
-    --border: #26362f;
-    --field-border: #6b7f7a;
-    --accent: #5cc8bd;
-    --accent-hover: #7dd8cf;
-    --accent-soft: #14302c;
-    --on-accent: #062220;
+    --bg: #0d1226;
+    --band: #121935;
+    --band-accent: #121935;
+    --card: #182146;
+    --card-muted: #182146;
+    --field: #0d1226;
+    --hover: #223060;
+    --fg: #edf0fb;
+    --muted: #aeb7d6;
+    --border: #2b3663;
+    --field-border: #7380ad;
+    --accent: #9db2ff;
+    --accent-hover: #c0ccff;
+    --accent-soft: #1d2857;
+    --on-accent: #0d1226;
     --todo-bg: #3d3000;
     --todo-fg: #ffe9a3;
     --todo-border: #c9a227;
@@ -110,7 +110,7 @@
 
 /* Tokens als Tailwind-Klassen verfügbar machen: bg-bg, text-fg, text-muted, bg-accent … */
 @theme inline {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
   --color-bg: var(--bg);
   --color-band: var(--band);
@@ -151,6 +151,9 @@
     *::after {
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-delay: 0s !important;
     }
   }
 
@@ -158,16 +161,22 @@
     @apply bg-bg text-fg font-sans antialiased;
     font-size: 1.0625rem;
     line-height: 1.65;
-    font-feature-settings: 'cv11', 'ss01';
   }
 
   h1,
   h2,
   h3 {
-    @apply text-fg font-semibold;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    @apply text-fg;
+    font-weight: 750;
+    font-stretch: 108%;
+    letter-spacing: -0.022em;
+    line-height: 1.08;
     text-wrap: balance;
+  }
+
+  /* FAQ-Antworten öffnen sich weich, wo der Browser es kann */
+  :root {
+    interpolate-size: allow-keywords;
   }
 
   p {
@@ -199,7 +208,7 @@
   }
 
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-20 sm:py-32;
   }
 
   .eyebrow {
@@ -207,27 +216,82 @@
   }
 
   .h2 {
-    @apply mt-3 text-3xl sm:text-4xl;
+    @apply max-w-3xl text-[2rem] sm:text-5xl;
   }
 
   .lead {
-    @apply text-muted mt-4 max-w-2xl text-lg;
+    @apply text-muted mt-5 max-w-2xl text-lg;
   }
 
   .card {
-    @apply bg-card border-border rounded-2xl border p-6 sm:p-7;
+    @apply bg-card border-border rounded-md border p-6 sm:p-8;
   }
 
   /* Buttons: mind. 48 px hoch (Touch-Ziel), deutlicher Fokus */
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold no-underline transition-colors;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-semibold no-underline transition-[background-color,color,border-color,transform] active:translate-y-px;
   }
   .btn-primary {
     @apply bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent;
   }
+  /* Gelber Knopf auf blauem Grund */
+  .btn-gelb {
+    background: var(--gelb);
+    color: var(--tinte);
+  }
+  .btn-gelb:hover {
+    background: #ffe685;
+    color: var(--tinte);
+  }
+  .btn-linie {
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+    color: #fff;
+  }
+  .btn-linie:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
+
+  /* Blaue Flächen (Einstieg und Kontakt) */
+  .blau {
+    background: var(--blau);
+    color: #fff;
+  }
+  .blau :is(h1, h2) {
+    color: #fff;
+  }
+  .blau .lead {
+    color: #dbe3ff;
+  }
+  .blau :focus-visible {
+    outline-color: var(--gelb);
+  }
+
+  /* Papier: helle Flächen, die in beiden Modi hell bleiben */
+  .papier {
+    color: var(--tinte);
+    background: var(--weiss);
+  }
+  .papier :is(h3, h4) {
+    color: var(--tinte);
+  }
+  .p-gelb {
+    background: var(--gelb);
+  }
+  .p-rosa {
+    background: var(--rosa);
+  }
+  .p-mint {
+    background: var(--mint);
+  }
+  .p-himmel {
+    background: var(--himmel);
+  }
+
   /* Formularfelder: Rahmen mit mind. 3 : 1 Kontrast, 16 px Schrift (kein Zoom auf iPhones) */
   .feld {
-    @apply border-field-border bg-field text-fg mt-2 block w-full rounded-xl border px-4 py-3 text-base;
+    @apply border-field-border bg-field text-fg mt-2 block w-full rounded-md border px-4 py-3 text-base;
   }
   .feld:focus-visible {
     @apply border-accent;

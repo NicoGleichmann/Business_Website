@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import schrift from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { site } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -46,12 +47,12 @@ const robots = !site.indexierung ? 'noindex, nofollow' : noindex ? 'noindex, fol
       })();
     </script>
 
-    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={schrift} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c1514" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1d3a9e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d3a9e" media="(prefers-color-scheme: dark)" />
 
     <!-- Link-Vorschau (WhatsApp, LinkedIn, Facebook …) -->
     <meta property="og:type" content="website" />
@@ -78,7 +79,7 @@ const robots = !site.indexierung ? 'noindex, nofollow' : noindex ? 'noindex, fol
   <body class="flex min-h-dvh flex-col">
     <a
       href="#inhalt"
-      class="bg-accent text-on-accent sr-only z-50 rounded-full px-5 py-3 font-semibold no-underline focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="bg-accent text-on-accent sr-only z-50 rounded-md px-5 py-3 font-semibold no-underline focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
     >
       Zum Inhalt springen
     </a>
@@ -87,6 +88,9 @@ const robots = !site.indexierung ? 'noindex, nofollow' : noindex ? 'noindex, fol
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/bewegung';
+    </script>
     <Fragment set:html="<!--/email_off-->" />
   </body>
 </html>
