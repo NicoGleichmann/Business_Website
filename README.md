@@ -87,6 +87,12 @@ und muss stimmen. Bei `0` verschwinden der Hinweis im Hero und der Kasten über 
 Paketen `einmalig` auf den regulären Preis setzen und `einmaligHinweis` leeren. In der FAQ „Was kostet das?“ den
 Halbsatz „jeweils zum Gründerpreis …“ entfernen.
 
+### Gestaltung
+
+Leitmotiv ist der Zettelhaufen, der sich sortiert (`src/components/grafik/Zettelhaufen.astro`, Texte: `zettel` in `texte.ts`).
+Die Zettel-Farben (`--gelb`, `--rosa`, `--mint`, `--himmel`, `--blau`) stehen in `global.css`. Weitere Texte für interaktive
+Teile: `flussbilder` (Bilder bei den Leistungen) und `preise.auswahl` (Paket-Auswahl).
+
 ### Farben → `src/styles/global.css`
 
 Ganz oben stehen die Farb-Tokens für Hell- und Dunkelmodus, benannt nach ihrer Rolle (Seite, Band, Karte, Feld …).
@@ -191,7 +197,7 @@ Diese **technischen Fakten** der Website braucht der Generator (rechtliche Bewer
 - **Terminbuchung:** **Cal.com** – nur als Link, nicht eingebunden. Daten fließen erst, wenn der Besucher auf Cal.com bucht; für Ihre Cal.com-Nutzung ggf. Auftragsverarbeitungsvertrag (DPA) abschließen.
 - **Cookies:** keine.
 - **Lokaler Speicher:** Nur wenn der Besucher den Hell/Dunkel-Umschalter benutzt, wird im Browser (`localStorage`) der Wert `farbschema = hell` oder `dunkel` gespeichert. Keine Übertragung an einen Server.
-- **Schriftarten:** Inter, **lokal** vom eigenen Server ausgeliefert (keine Google Fonts).
+- **Schriftarten:** Archivo, **lokal** vom eigenen Server ausgeliefert (keine Google Fonts).
 - **Kein** Tracking, keine Analyse-Tools, keine Social-Media-Plugins, keine eingebetteten Videos/Karten/Dienste Dritter.
 - **E-Mail-/Telefonkontakt:** direkte Kontaktaufnahme möglich.
 
@@ -285,5 +291,6 @@ astro.config.ts                ← Build, Content-Security-Policy, _headers
 
 ### Lizenzen Dritter
 
-- Schrift **Inter** – SIL Open Font License 1.1 (`public/fonts/Inter-LICENSE.txt`)
+- Schrift **Archivo** – SIL Open Font License 1.1 (npm-Paket `@fontsource-variable/archivo`)
+- Schrift **Inter** (nur noch fürs Vorschaubild) – SIL Open Font License 1.1 (`public/fonts/Inter-LICENSE.txt`)
 - Icons von **Lucide** – ISC-Lizenz (https://lucide.dev/license)

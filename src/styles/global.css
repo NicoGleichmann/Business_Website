@@ -270,6 +270,7 @@
 
   /* Papier: helle Flächen, die in beiden Modi hell bleiben */
   .papier {
+    color-scheme: light;
     color: var(--tinte);
     background: var(--weiss);
   }

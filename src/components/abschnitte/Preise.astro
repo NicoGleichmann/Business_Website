@@ -104,8 +104,7 @@ const gruenderAktiv = !site.pause && e.freiePlaetze > 0;
             {a.titel}: <span data-namen></span>
           </p>
           <p class="mt-1 text-2xl font-bold tabular-nums">
-            <span data-einmalig></span> {preise.einmaligLabel} <span class="font-normal">und</span>
-            {b.preis} {b.einheit}
+            <span data-einmalig></span> {preise.einmaligLabel} <span class="font-normal">und</span>{' '}{b.preis} {b.einheit}
           </p>
           <p class="mt-1 text-[0.95rem]" data-spaeter-zeile>
             {preise.einmaligLabel} {a.spaeter}: <span data-spaeter class="tabular-nums"></span>
@@ -294,6 +293,21 @@ const gruenderAktiv = !site.pause && e.freiePlaetze > 0;
   @media (min-width: 62rem) {
     .pakete {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 0;
+    }
+    /* Kopf und Inhalt liegen bei allen drei Zetteln auf gleicher Höhe */
+    .auftrag {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    .abriss {
+      display: flex;
+      flex-direction: column;
+    }
+    .preis {
+      margin-top: auto;
+      padding-top: 1.5rem;
     }
     .eigen {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

@@ -44,7 +44,7 @@ export const hero = {
  * stempel = was die Automatik daraus macht. farbe: weiss, gelb, rosa, mint, himmel.
  */
 export const zettel = {
-  titel: 'Ihr Tag, sortiert',
+  titel: 'Ihr Tag',
   zaehler: 'erledigt',
   aufraeumen: 'Zettel aufräumen',
   durcheinander: 'Noch einmal durcheinander',
@@ -149,7 +149,7 @@ export const leistungen = {
 
 /** Bild zum gewählten Beispiel in „Leistungen“: Auslöser, was passiert, Ergebnis. Schlüssel = Titel des Beispiels. */
 export const flussbilder: Record<string, [string, string, string]> = {
-  Terminerinnerungen: ['Termin steht im Kalender', 'Der Zeitpunkt für die Erinnerung ist da', 'Ihr Kunde bekommt eine Erinnerung'],
+  Terminerinnerungen: ['Kunde bucht einen Termin', 'Der Zeitpunkt für die Erinnerung ist da', 'Ihr Kunde bekommt eine Erinnerung'],
   'Belege sortieren': ['Rechnung kommt per E-Mail', 'Datei wird richtig benannt', 'Liegt im Ordner für den Steuerberater'],
   'Anfragen sammeln': ['Kunde schickt eine Anfrage', 'Eintrag in Ihrer Liste', 'Kunde bekommt eine Eingangsbestätigung'],
   'E-Mails vorsortieren': ['„Können Sie mein Bad sanieren?“', 'Der Agent erkennt: neue Anfrage', 'Antwortentwurf wartet auf Ihre Freigabe'],

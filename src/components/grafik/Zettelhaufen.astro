@@ -181,6 +181,7 @@ import Icon from '../Icon.astro';
     const anzahl = tisch.querySelector<HTMLElement>('[data-anzahl]')!;
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let automatik = 0;
+    let angefasst = false;
 
     const zeigeStand = () => {
       const offen = alle.filter((z) => z.classList.contains('wirr')).length;
@@ -203,7 +204,9 @@ import Icon from '../Icon.astro';
       zeigeStand();
     };
 
+    tisch.addEventListener('pointerdown', () => (angefasst = true));
     knopf.addEventListener('click', () => {
+      angefasst = true;
       window.clearTimeout(automatik);
       if (alle.some((z) => z.classList.contains('wirr'))) alleSortieren();
       else mischen();
@@ -248,7 +251,16 @@ import Icon from '../Icon.astro';
 
     if (!ruhig) {
       mischen();
-      automatik = window.setTimeout(alleSortieren, 2600);
+      // Erst loslegen, wenn der Haufen zu sehen ist (auf dem Handy liegt er weiter unten).
+      const blick = new IntersectionObserver(
+        ([eintrag]) => {
+          if (!eintrag.isIntersecting) return;
+          blick.disconnect();
+          if (!angefasst) automatik = window.setTimeout(alleSortieren, 2200);
+        },
+        { threshold: 0.6 },
+      );
+      blick.observe(tisch);
     }
   });
 </script>

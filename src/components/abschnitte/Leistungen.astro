@@ -441,6 +441,12 @@ const w = leistungen.website;
         buehne.classList.remove('sichtbar');
         void buehne.offsetWidth;
         buehne.classList.add('sichtbar');
+        // Handy: Das Bild steht unter der Liste, deshalb dorthin scrollen, wenn es nicht zu sehen ist.
+        const lage = buehne.getBoundingClientRect();
+        if (lage.bottom > window.innerHeight + 40 || lage.top < 0) {
+          const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (window.innerWidth < 992) buehne.scrollIntoView({ block: 'center', behavior: ruhig ? 'auto' : 'smooth' });
+        }
       }),
     );
   });
