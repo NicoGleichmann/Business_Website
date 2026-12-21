@@ -44,7 +44,7 @@ export const site = {
    * Gründerpreis-Hinweis, Kalender-Link und Telefon verschwinden, und das Formular öffnet nur das
    * E-Mail-Programm. n8n wird dafür nicht gebraucht. Zum Weitermachen auf false setzen.
    */
-  pause: true,
+  pause: false,
 
   /** Inhaber (für Impressum, "Über mich" und strukturierte Daten). */
   inhaber: {
@@ -65,6 +65,11 @@ export const site = {
    * Wer betreibt den Server? Erscheint in der Datenschutzerklärung.
    */
   formular: {
+    /**
+     * true = Formulare laufen über n8n (PUBLIC_FORM_WEBHOOK_URL). Nur einschalten, wenn der n8n-Server läuft.
+     * false = das Kontaktformular öffnet das E-Mail-Programm, auch wenn die Webhook-URL im Hosting noch gesetzt ist.
+     */
+    n8nAktiv: false,
     serverAnbieter: 'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen',
   },
 
@@ -96,8 +101,8 @@ export const site = {
   },
 } as const;
 
-/** URL des n8n-Webhooks. Kommt aus der Umgebungsvariable, NICHT aus dieser Datei. In der Pause immer leer. */
-export const webhookUrl: string = site.pause ? '' : (import.meta.env?.PUBLIC_FORM_WEBHOOK_URL ?? '').trim();
+/** URL des n8n-Webhooks. Kommt aus der Umgebungsvariable, NICHT aus dieser Datei. In der Pause und bei n8nAktiv: false immer leer. */
+export const webhookUrl: string = site.pause || !site.formular.n8nAktiv ? '' : (import.meta.env?.PUBLIC_FORM_WEBHOOK_URL ?? '').trim();
 
 /** true, wenn ein Wert noch ein Platzhalter ist. */
 export const istTodo = (wert: string | undefined | null): boolean =>
